@@ -21,9 +21,10 @@ Runs your algorithms, parsers and formats on a PC, against an independent expect
 | Mutation and coverage show what the tests miss | Says nothing about timing or the real device |
 
 ## Rules that make it work
-1. Write the expected behaviour from the **spec or real captures**, not from the code under test.
-2. Every test must be shown to fail on a deliberate bug (mutation) at least once.
-3. Report the result with the `host` evidence label; do not call it hardware-verified.
+1. **Avoid self-authored agent unit-test sprawl:** [arXiv:2602.07900v3](https://arxiv.org/abs/2602.07900v3) showed that on-the-fly agent-written unit tests skew toward print-based observational checks and yield no statistically significant improvement in task resolution while raising token cost. Do not commit throwaway observational probes as permanent tests.
+2. **Write the expected behaviour from an independent oracle:** prefer upstream suites or real captures first, differential reference implementations second, and a clean-room spec-only reader/subagent (never shown the code under test) third.
+3. **Prove tests can fail:** check every test suite with deliberate or automated mutation sweeps (hand-made mutants share the author's blind spots).
+4. **Label honestly:** report the result with the `host` evidence label; do not call it hardware-verified.
 
 ## References
-[pytest](https://docs.pytest.org/), [Verilator coverage](https://verilator.org/guide/latest/exe_verilator_coverage.html), [MCY](https://github.com/YosysHQ/mcy). Method: [docs/methodology.md](../../docs/methodology.md).
+[pytest](https://docs.pytest.org/), [Verilator coverage](https://verilator.org/guide/latest/exe_verilator_coverage.html), [MCY](https://github.com/YosysHQ/mcy), [Chen et al. arXiv:2602.07900v3](https://arxiv.org/abs/2602.07900v3). Method: [docs/methodology.md](../../docs/methodology.md).

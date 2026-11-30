@@ -22,6 +22,8 @@ Model the Pocket side as a **scripted host**, written from the docs:
 - video (RGB888 with sync and enable), I2S audio at 48 kHz, your SDRAM, PSRAM and cart models;
 - the Pocket-only failure classes: the three persistence paths and shutdown flush, savestate and sleep round trips, the grayscale display-mode response, the docked-state notification, heartbeat loss and a JTAG reload ([Pocket notes](../../docs/pocket-notes.md)).
 
+**Use compiled Verilator for multi-frame and differential runs; use Icarus for short 4-state checks.** On full retro cores, pure Icarus runs ~25 s per simulated ms (too slow to boot a ROM or run CPU suites); compiled Verilator runs orders of magnitude faster for booting ROMs, running external CPU suites, and diffing against reference emulators, while short Icarus runs catch 4-state `X`-propagation and time-0 `always @(*)` initialization traps that 2-state Verilator hides.
+
 **Use the vendor models for FIFOs and RAM** (`<quartus>/eda/sim_lib/altera_mf.v`, licensed, never committed) and hand-write only the PLL: a wrong hand-written `dcfifo` model gives false passes. Whether a given free simulator compiles every vendor model is unverified; iverilog ran `dcfifo` in the Tau project.
 
 Frame dumps compared with golden images turn "boot, read a file, show the picture" into a test. Keep Analogue's licensed APF files out of public repos.

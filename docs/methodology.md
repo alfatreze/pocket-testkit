@@ -32,8 +32,15 @@ Every result says how far it was proven, and never claims more.
 
 Other labels used in these docs: **docs** (Analogue or Intel text), **web** (seen in a forum or search, primary page not read), **KB-nnn** (an entry in the [analogue-pocket-dev](https://github.com/alfatreze/analogue-pocket-dev-skill) knowledge base, with its status), **inference** (reasoning, untested), **unverified**. Simulation passing is not hardware.
 
+Track evidence **per contract or subsystem** along with the SHA-256 of its source inputs: once a source file changes, prior higher-rung passes (`quartus`, `pocket`) for that contract become **stale** until re-run, and a single global `evidence_reached` scalar does not hide stale hardware claims.
+
 ## 3. An independent oracle
-The expected behaviour comes from the spec, real captures or a second reader, not from the code under test. A model (or an AI) that writes both the design and its test shares one misconception and passes wrongly. Mutation (break it on purpose) shows whether a test can fail at all.
+The expected behaviour comes from the spec, real captures or a second reader, not from the code under test. A model (or an AI) that writes both the design and its test shares one misconception and passes wrongly. Empirical runs confirm the limit of self-authored agent tests: Chen et al. ([arXiv:2602.07900v3](https://arxiv.org/abs/2602.07900v3)) found across 5,000 SWE-bench runs and 500-task prompt interventions that shifting on-the-fly agent unit-test generation changed resolution by 0–13/500 (not statistically significant) while raising token cost, and agent-written tests skewed toward print-based observational checks over falsifying assertions.
+
+Prefer a three-tier oracle hierarchy:
+1. **External oracles (strongest):** upstream test suites (`ZEXDOC`/`ZEXALL`/`FUSE`, published codec vectors) and differential execution against an independent reference implementation.
+2. **Clean-room spec oracle:** a separate reviewer or subagent that reads only the spec and knowledge base—never the implementation—to write the conformance harness and edge cases.
+3. **Mutation sweeps:** break the design systematically (automated AST/operator flips or hand-made mutants) to confirm tests can fail. Never commit throwaway print-probes as permanent unit tests.
 
 ## 4. One verdict
 Each check prints a machine-readable verdict; people and agents read that, not logs. The verdict states what was run and what was **not**.
