@@ -2,7 +2,7 @@
 
 1. **Evidence labels on every result.** `code-review` (read only), `host` (ran on the PC), `simulation` (RTL or CPU simulation), `quartus` (map or fit report), `pocket` (ran on the device). Never describe a lower label as a higher one. Say what was and was not run.
 2. **Test ladder, cheapest first:** JSON and package checks, host tests, simulation, map gate, full fit, device. Run `make verdict` (one line, machine-readable) and read that, not the logs. Do not start a long fit before the cheap rungs pass.
-3. **Tests must be able to fail.** Break the design on purpose (mutation) and confirm a test catches it. Write the expected behaviour from the spec or real captures, not from the code under test.
+3. **Tests must be independent and able to fail (`arXiv:2602.07900v3`).** Do not let an agent pile up self-authored unit tests or commit throwaway print-probes. Write expected behaviour from external suites, real captures, or a clean-room spec-only reader (never from the code under test), and break the design (mutation) to confirm tests catch faults.
 4. **Long jobs:** before launching a fit, say how long it takes and the local finish time; do not poll, wait for the completion notice.
 5. **Hardware and card writes need the owner's approval.** Use the project's install script (dry run first), never hand-typed copies. After writing, compare the file's SHA-256 with the build output (`tools/check_package.py`).
 6. **Concurrent sessions:** use worktrees; check `git branch --show-current` before every commit; commit only your own files; never `git stash` or `git reset` on a shared tree.
